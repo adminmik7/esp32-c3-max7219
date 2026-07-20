@@ -27,18 +27,39 @@ Connect MAX7219 modules in cascade (DOUT of one module to DIN of next):
 
 All CS pins connected together to GPIO10. All CLK/DIN/GND shared.
 
-## Installation (PlatformIO)
+## Installation (Arduino IDE)
 
-```bash
-# Install PlatformIO Core/IDE if not already installed
-pip install platformio
+### 1. Установите плату ESP32 в Arduino IDE
 
-# Clone and build
-cd esp32-c3-max7219
-pio run
-pio run --target upload
-pio run --monitor-speed 115200
-```
+- Откройте **File -> Preferences**
+- В поле **Additional Board Manager URLs** добавьте:
+  ```
+  https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+  ```
+- Откройте **Tools -> Board -> Board Manager**, найдите `ESP32` и установите пакет **ESP32 by Espressif Systems**
+
+### 2. Установите необходимые библиотеки
+
+Откройте **Sketch -> Include Library -> Manage Libraries...** и установите:
+
+| Библиотека | Версия |
+|---|---|
+| MD_Parola | ^3.6.4 |
+| MD_MAX72XX | ^3.2.0 |
+| ESP Async WebServer | ^3.9.0 |
+| ArduinoJson | ^7.2.0 |
+
+### 3. Загрузите скетч
+
+1. Откройте файл `main.ino` в Arduino IDE
+2. Выберите плату: **Tools -> Board -> ESP32 Arduino -> ESP32-C3 Dev Module**
+3. Настройте параметры (Tools):
+   - **Flash Size:** 4MB (or auto)
+   - **USB CDC On Boot:** Enabled (для отладки по Serial)
+   - **Upload Speed:** 921600
+4. Нажмите кнопку **Upload**
+
+> **Примечание о памяти:** Скетч использует ~3MB flash-памяти. Если нужна SPIFFS для хранения файлов, измените раздел (Partition Scheme) на **4M (3MB App)** в **Tools -> Partition Scheme**.
 
 ## First Setup
 
@@ -63,9 +84,11 @@ pio run --monitor-speed 115200
 
 ## Libraries Required
 
-- MD_Parola by majicDesigns
-- MD_MAX72XX by majicDesigns  
-- ESPAsyncWebServer by ESP32Async
-- ArduinoJson by Benoit Blanchon
+Установить через **Sketch -> Include Library -> Manage Libraries...**:
 
-All installed automatically via PlatformIO lib_deps.
+| Библиотека | Автор |
+|---|---|
+| MD_Parola | majicDesigns |
+| MD_MAX72XX | majicDesigns |
+| ESP Async WebServer | ESP32Async |
+| ArduinoJson | Benoit Blanchon |
